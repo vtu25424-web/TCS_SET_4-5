@@ -1,0 +1,53 @@
+import java.util.*;
+
+public class Main {
+
+    static int gcd(int a, int b) {
+        while (b != 0) {
+            int t = a % b;
+            a = b;
+            b = t;
+        }
+        return a;
+    }
+
+    static int lcm(int a, int b) {
+        return (a * b) / gcd(a, b);
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int[] board = new int[n + 1];
+
+        for (int i = 1; i <= n; i++) {
+            board[i] = sc.nextInt();
+        }
+
+        boolean[] visited = new boolean[n + 1];
+
+        int ans = 1;
+
+        for (int i = 1; i <= n; i++) {
+
+            if (!visited[i]) {
+
+                int count = 0;
+                int j = i;
+
+                while (!visited[j]) {
+                    visited[j] = true;
+                    j = board[j];
+                    count++;
+                }
+
+                ans = lcm(ans, count);
+            }
+        }
+
+        System.out.println(ans);
+    }
+}
